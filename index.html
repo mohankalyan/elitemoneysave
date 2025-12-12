@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Elite Money Save – Tax & GST Experts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.7;
+      color: #1f2937;
+      background: #ffffff;
+      position: relative;
+    }
+
+    /* Watermark background logo - MAXIMUM VISIBILITY */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70vw;
+      height: 70vw;
+      max-width: 850px;
+      max-height: 850px;
+      background-image: url('Logo.jpg');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      opacity: 0.40;
+      pointer-events: none;
+      z-index: 0;
+      filter: brightness(1.2) contrast(1.1);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Sticky Navigation Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      z-index: 1000;
+      padding: 14px 0;
+      border-bottom: 2px solid #0891b2;
+    }
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .navbar-logo img {
+      height: 55px;
+      width: auto;
+      border-radius: 8px;
+    }
+
+    .navbar-brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0c4a6e;
+      letter-spacing: 0.02em;
+    }
+
+    .navbar-menu {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .navbar-menu a {
+      color: #374151;
+      font-size: 15px;
+      font-weight: 600;
+      transition: color 0.3s;
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .navbar-menu a:hover {
+      color: #0891b2;
+    }
+
+    .navbar-menu a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: #0891b2;
+      transition: width 0.3s;
+    }
+
+    .navbar-menu a:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile menu toggle */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 2px solid #0891b2;
+      color: #0891b2;
+      font-size: 24px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .navbar-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+        padding: 16px 0;
+        background: rgba(249, 250, 251, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 8px;
+        margin-top: 12px;
+      }
+
+      .navbar-menu.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .navbar-brand {
+        font-size: 18px;
+      }
+
+      .navbar-logo img {
+        height: 45px;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(240,249,255,0.88) 100%);
+      padding: 100px 20px 120px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      border-bottom: 3px solid #e0f2fe;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(8,145,178,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(6,182,212,0.08) 0%, transparent 40%);
+      z-index: -1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #0891b2, #06b6d4);
+      color: #ffffff;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(8,145,178,0.3);
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+      color: #0c4a6e;
+      line-height: 1.15;
+      text-shadow: 0 2px 4px rgba(255,255,255,0.8);
+    }
+
+    .hero-title .highlight {
+      color: #0891b2;
+      position: relative;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 600;
+      color: #ef4444;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(255,255,255,0.8);
+    }
+
+    .hero-description {
+      font-size: 17px;
+      color: #1f2937;
+      max-width: 720px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+      font-weight: 600;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0891b2, #06b6d4);
+      color: #ffffff;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(8,145,178,0.35);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(8,145,178,0.45);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #0891b2;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      border: 2px solid #0891b2;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #0891b2;
+      color: #ffffff;
+    }
+
+    .hero-contact {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+      font-size: 15px;
+      padding: 24px;
+      background: rgba(255,255,255,0.90);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    .hero-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #1f2937;
+      font-weight: 600;
+    }
+
+    .hero-contact-item .icon {
+      font-size: 20px;
+    }
+
+    .hero-contact a {
+      color: #0891b2;
+      font-weight: 700;
+      text-decoration: underline;
+      transition: color 0.2s;
+    }
+
+    .hero-contact a:hover {
+      color: #06b6d4;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Section spacing */
+    section {
+      padding: 80px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    section:nth-child(odd) {
+      background: rgba(249, 250, 251, 0.80);
+    }
+
+    section:nth-child(even) {
+      background: rgba(255, 255, 255, 0.80);
+    }
+
+    /* Section titles */
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #0c4a6e;
+      text-align: center;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 4px rgba(255,255,255,0.8);
+    }
+
+    .section-subtitle {
+      font-size: 17px;
+      color: #374151;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 50px;
+      line-height: 1.7;
+      font-weight: 600;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    }
+
+    /* Service cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 50px;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      border: 2px solid #e5e7eb;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(8,145,178,0.28);
+      border-color: #0891b2;
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #06b6d4, #0891b2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 24px;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(8,145,178,0.3);
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0c4a6e;
+      margin-bottom: 14px;
+    }
+
+    .service-card p {
+      font-size: 15px;
+      color: #374151;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .service-list {
+      list-style: none;
+      font-size: 14px;
+      color: #1f2937;
+      font-weight: 600;
+    }
+
+    .service-list li {
+      padding: 10px 0;
+      padding-left: 28px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .service-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #10b981;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    /* About section */
+    .about-content {
+      max-width: 780px;
+      margin: 0 auto;
+      font-size: 17px;
+      line-height: 1.9;
+      color: #1f2937;
+      text-align: center;
+      font-weight: 600;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    }
+
+    .about-content strong {
+      color: #0c4a6e;
+      font-weight: 700;
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(240,249,255,0.92), rgba(224,242,254,0.92));
+      backdrop-filter: blur(12px);
+      border-left: 5px solid #0891b2;
+      padding: 28px 32px;
+      border-radius: 16px;
+      margin-top: 40px;
+      font-size: 16px;
+      color: #0c4a6e;
+      box-shadow: 0 8px 24px rgba(8,145,178,0.22);
+      font-weight: 600;
+    }
+
+    /* Contact section */
+    .contact-section {
+      background: linear-gradient(135deg, rgba(240,249,255,0.85) 0%, rgba(224,242,254,0.85) 100%);
+      color: #1f2937;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(8,145,178,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(6,182,212,0.1) 0%, transparent 50%);
+      z-index: 0;
+    }
+
+    .contact-section .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-section .section-title {
+      color: #0c4a6e;
+      font-size: 40px;
+      text-shadow: 0 2px 4px rgba(255,255,255,0.8);
+    }
+
+    .contact-section .section-subtitle {
+      color: #1f2937;
+      font-size: 18px;
+      font-weight: 600;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 50px;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 3px solid #0891b2;
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      transition: all 0.3s;
+      box-shadow: 0 8px 32px rgba(8,145,178,0.22);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 48px rgba(8,145,178,0.32);
+      border-color: #06b6d4;
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .contact-card-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #0891b2, #06b6d4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 24px rgba(8,145,178,0.3);
+    }
+
+    .contact-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #0c4a6e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-card p {
+      font-size: 16px;
+      color: #1f2937;
+      line-height: 1.8;
+      font-weight: 700;
+    }
+
+    .contact-card strong {
+      color: #0c4a6e;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .contact-card a {
+      color: #0891b2;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid #0891b2;
+      transition: all 0.3s;
+      font-size: 17px;
+    }
+
+    .contact-card a:hover {
+      color: #06b6d4;
+      border-bottom-color: #06b6d4;
+    }
+
+    .contact-card .contact-label {
+      font-size: 13px;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: #0c4a6e;
+      color: #cbd5e1;
+      padding: 36px 20px;
+      text-align: center;
+      font-size: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer p {
+      margin: 8px 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .section-title {
+        font-size: 28px;
+      }
+
+      .section-subtitle {
+        font-size: 15px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .services-grid,
+      .contact-grid {
+        gap: 24px;
+      }
+
+      .service-card {
+        padding: 28px 24px;
+      }
+
+      .contact-card {
+        padding: 32px 24px;
+      }
+
+      .hero {
+        padding: 80px 20px 100px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        justify-content: center;
+      }
+
+      body::before {
+        width: 90vw;
+        height: 90vw;
+        opacity: 0.35;
+      }
+
+      .contact-section .section-title {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-logo">
+        <img src="Logo.jpg" alt="Elite Money Save Logo" />
+        <span class="navbar-brand">Elite Money Save</span>
+      </div>
+      
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      
+      <ul class="navbar-menu" id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-badge">Professional Tax & GST Services</div>
+    <h1 class="hero-title">
+      <span class="highlight">Elite Money Save</span>
+    </h1>
+    <p class="hero-subtitle">Now Get Back Your Money Easily</p>
+    <p class="hero-description">
+      Fast, reliable and compliant tax, GST and accounting solutions to help you recover refunds, file returns on time, and stay penalty-free—so your money doesn't get stuck in paperwork.[web:6][web:9]
+    </p>
+    
+    <div class="hero-buttons">
+      <a href="tel:+919182674583" class="btn-primary">
+        📞 Call Now
+      </a>
+      <a href="#contact" class="btn-secondary">
+        ✉️ Get Started
+      </a>
+    </div>
+
+    <div class="hero-contact">
+      <div class="hero-contact-item">
+        <span class="icon">📞</span>
+        <span><a href="tel:+919182674583">+91 91826 74583</a></span>
+      </div>
+      <div class="hero-contact-item">
+        <span class="icon">✉️</span>
+        <span><a href="mailto:Elitemoneysave@gmail.com">Elitemoneysave@gmail.com</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">Tax & Accounting Solutions Made Simple</h2>
+      <div class="about-content">
+        <p>
+          <strong>Elite Money Save</strong>, led by <strong>Ch.V.Anusha</strong>, provides end‑to‑end tax, GST, registration and accounting services for individuals, freelancers, and businesses across India.[web:6][web:15]
+        </p>
+        <p style="margin-top: 20px;">
+          Our mission is to help you recover your refunds, file returns on time, stay compliant and avoid penalties—so your money doesn't get stuck in paperwork and you can focus on growing your business.[web:9]
+        </p>
+        <div class="highlight-box">
+          <strong>Why choose us?</strong><br />
+          Fast, reliable and compliant support for all your GST, income tax and business registration needs, backed by professional guidance and digital tools that make tax filing hassle‑free.[web:6][web:33]
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-subtitle">
+        Comprehensive tax, GST and accounting services designed to keep your finances in order and your business compliant.[web:39]
+      </p>
+
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <div class="service-card">
+          <div class="service-icon">📊</div>
+          <h3>Tax & Accounting</h3>
+          <p>Professional bookkeeping, tax planning, audits and notice handling to keep your records clean and compliant.[web:6]</p>
+          <ul class="service-list">
+            <li>TAX & ACCOUNTING SOLUTIONS</li>
+            <li>Accounting & Book keeping</li>
+            <li>Tax & Financial planning</li>
+            <li>Tax Audit</li>
+            <li>Tax notices handling</li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card">
+          <div class="service-icon">🧾</div>
+          <h3>GST Services</h3>
+          <p>Complete GST registration, return filing, E‑Way bill generation and training to ensure smooth business operations.[web:9]</p>
+          <ul class="service-list">
+            <li>GST Registration</li>
+            <li>GST Returns</li>
+            <li>E‑WAY bill</li>
+            <li>GST, Tally, Accounting Training</li>
+            <li>Digital signature</li>
+          </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card">
+          <div class="service-icon">🏢</div>
+          <h3>Company & LLP Registration</h3>
+          <p>Fast and compliant registration services for companies, partnerships, and annual reporting.[web:6]</p>
+          <ul class="service-list">
+            <li>Company Registration</li>
+            <li>Partnership Registration (LLP)</li>
+            <li>Annual Reports</li>
+            <li>TDS Registration & Returns</li>
+          </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card">
+          <div class="service-icon">💰</div>
+          <h3>Income Tax Returns</h3>
+          <p>Accurate income tax filing, TDS compliance and financial planning for individuals and businesses.[web:33]</p>
+          <ul class="service-list">
+            <li>Income Tax Returns</li>
+            <li>TDS Registration & Returns</li>
+            <li>Tax & Financial planning</li>
+            <li>Digital signature for filings</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">
+        Ready to simplify your tax filing and recover your money faster? Contact us today for a consultation.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-card-icon">👤</div>
+          <h3>Consultant</h3>
+          <p><strong>Ch.V.Anusha</strong></p>
+          <p class="contact-label">Elite Money Save</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <h3>Phone</h3>
+          <p><a href="tel:+919182674583">+91 91826 74583</a></p>
+          <p class="contact-label">Call or WhatsApp anytime</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon">✉️</div>
+          <h3>Email</h3>
+          <p><a href="mailto:Elitemoneysave@gmail.com">Elitemoneysave@gmail.com</a></p>
+          <p class="contact-label">Send your queries</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="currentYear"></span> Elite Money Save. All rights reserved.</p>
+      <p>Tax, GST & Accounting Solutions</p>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic year update
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    function toggleMenu() {
+      const menu = document.getElementById('navMenu');
+      menu.classList.toggle('active');
+    }
+
+    // Close menu when clicking on a link (mobile)
+    document.querySelectorAll('.navbar-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navMenu').classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
